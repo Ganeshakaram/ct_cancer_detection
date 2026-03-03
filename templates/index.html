@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorectal Cancer Detection | CT Scan Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Colorectal Cancer Detection from CT Scan Images</h1>
+            <p class="subtitle">Deep Learning-based binary classification for early detection using MobileNetV2</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-card card">
+                <h2>Upload CT Scan Image</h2>
+                <p class="instruction">Drag and drop your CT scan image here, or click to browse</p>
+                
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg,image/bmp" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span>PNG, JPG, JPEG (max 16MB)</span>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <button class="predict-btn" id="predictBtn" disabled>Analyze Image</button>
+            </section>
+
+            <section class="result-card card" id="resultCard" style="display: none;">
+                <div class="result-loading" id="resultLoading">
+                    <div class="spinner"></div>
+                    <p>Analyzing CT scan...</p>
+                </div>
+                <div class="result-content" id="resultContent" style="display: none;">
+                    <h3>Prediction Result</h3>
+                    <div class="result-badge" id="resultBadge"></div>
+                    <p class="confidence-text">Confidence: <strong id="confidenceValue">0%</strong></p>
+                </div>
+            </section>
+
+            {% if metrics.available %}
+            <section class="metrics-card card">
+                <h3>Model Performance Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Accuracy</span>
+                        <span class="metric-value">{{ metrics.accuracy }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Precision</span>
+                        <span class="metric-value">{{ metrics.precision }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Recall</span>
+                        <span class="metric-value">{{ metrics.recall }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">F1 Score</span>
+                        <span class="metric-value">{{ metrics.f1_score }}</span>
+                    </div>
+                </div>
+                <p class="metrics-note">* Metrics from last training run</p>
+            </section>
+            {% else %}
+            <section class="metrics-card card metrics-placeholder">
+                <h3>Model Performance Metrics</h3>
+                <p>Train the model to see accuracy, precision, recall, and F1 score here.</p>
+            </section>
+            {% endif %}
+        </main>
+
+       <footer class="footer">
+  <p>© 2026 Colorectal Cancer Detection • All rights reserved.</p>
+  <p>
+    <a href="https://www.youruniversity.edu" target="_blank" rel="noopener noreferrer" style="color: var(--primary-light); text-decoration: none;">Anurag University</a> |
+    <a href="mailto:contact@example.com" style="color: var(--primary-light); text-decoration: none;">Contact</a> |
+    <a href="#" style="color: var(--primary-light); text-decoration: none;">Privacy Policy</a>
+  </p>
+</footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

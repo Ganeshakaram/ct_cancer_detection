@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+
+# Virtual Environment
+dataset/
+venv/
+.venv/
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# TensorFlow / Keras / model files
+*.h5
+*.tflite
+*.pb
